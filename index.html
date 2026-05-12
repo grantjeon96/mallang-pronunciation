@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>한·중·베 발음 비교 앱</title>
+    
+    <!-- App Meta Tags -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="발음 Hero">
+    
+    <!-- Fonts & Icons -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+    <!-- Overlay for instructions/errors -->
+    <div id="status-overlay">
+        <i class="fas fa-file-download"></i>
+        <h2>데이터 로딩 중...</h2>
+        <p>정보가 나오지 않는다면 메일 미리보기를 끄고<br><strong>파일을 다운로드한 후 브라우저</strong>로 열어주세요.</p>
+    </div>
+
+    <header>
+        <h1>한·중·베 발음 비교</h1>
+        <nav class="category-nav" id="category-nav"></nav>
+    </header>
+
+    <main class="main-display">
+        <div class="lang-card card-ko" id="card-ko">
+            <span class="lang-label">KOREAN</span>
+            <span class="text" id="text-ko">-</span>
+            <span class="pron" id="pron-ko">-</span>
+        </div>
+        <div class="lang-card card-zh" id="card-zh">
+            <span class="lang-label">CHINESE</span>
+            <span class="text" id="text-zh">-</span>
+            <span class="pron" id="pron-zh">-</span>
+        </div>
+        <div class="lang-card card-vi" id="card-vi">
+            <span class="lang-label">VIETNAMESE</span>
+            <span class="text" id="text-vi">-</span>
+            <span class="pron" id="pron-vi">-</span>
+        </div>
+    </main>
+
+    <section class="carousel-section">
+        <button class="carousel-nav" id="prev-btn"><i class="fas fa-chevron-left"></i></button>
+        <div class="carousel-container" id="carousel-list"></div>
+        <button class="carousel-nav" id="next-btn"><i class="fas fa-chevron-right"></i></button>
+    </section>
+
+    <div class="search-container">
+        <input type="text" id="search-input" placeholder="단어 검색...">
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html>
