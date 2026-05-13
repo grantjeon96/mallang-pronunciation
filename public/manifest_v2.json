@@ -1,0 +1,17 @@
+{
+  "name": "말랑 발음 비교기 v2",
+  "short_name": "말랑발음",
+  "description": "한중베 3개국어 정밀 발음 비교 학습기",
+  "start_url": "/mallang-pronunciation/index_v2.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#6366f1",
+  "icons": [
+    {
+      "src": "icon_v2.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

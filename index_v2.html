@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>발음 Hero Ver.2 | 한·중·베 발음 비교</title>
+    
+    <!-- SEO & App Meta -->
+    <meta name="description" content="한자를 통해 한국어, 중국어, 베트남어 발음을 직관적으로 비교하고 학습하세요.">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    
+    <!-- Fonts & Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Style V2 -->
+    <link rel="stylesheet" href="src/style_v2.css">
+    
+    <!-- PWA Settings -->
+    <link rel="manifest" href="manifest_v2.json">
+    <meta name="theme-color" content="#6366f1">
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw_v2.js')
+                    .then(reg => console.log('Service Worker v2 registered!'))
+                    .catch(err => console.log('SW registration failed:', err));
+            });
+        }
+    </script>
+</head>
+<body>
+    <!-- Loading Overlay -->
+    <div id="status-overlay">
+        <div class="loader"></div>
+        <h2 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem;">데이터 구축 중...</h2>
+        <p style="color: #94a3b8; font-size: 0.875rem;">새로운 언어 지도를 불러오고 있습니다.</p>
+    </div>
+
+    <header>
+        <h1>한·중·베 발음 비교 V2</h1>
+        
+        <!-- Level Selector -->
+        <nav class="level-selector" id="level-selector">
+            <button class="level-btn active" data-level="1">Level 1 (단일 한자)</button>
+            <button class="level-btn" data-level="2">Level 2 (한자어)</button>
+        </nav>
+
+        <nav class="category-nav" id="category-nav">
+            <!-- JS dynamic chips -->
+        </nav>
+    </header>
+
+    <main class="main-display">
+        <!-- Korean Card -->
+        <div class="lang-card card-ko" id="card-ko">
+            <span class="lang-label">Korean</span>
+            <div class="text-container">
+                <span class="text-val" id="text-ko">-</span>
+                <span class="pron-ko-val" id="pron-ko">-</span>
+            </div>
+        </div>
+
+        <!-- Chinese Card -->
+        <div class="lang-card card-zh" id="card-zh">
+            <span class="lang-label">Chinese</span>
+            <div class="text-container">
+                <span class="text-val" id="text-zh">-</span>
+                <span class="pron-val" id="pron-zh">-</span>
+                <span class="pron-ko-val" id="pron-zh-ko">-</span>
+            </div>
+        </div>
+
+        <!-- Vietnamese Card -->
+        <div class="lang-card card-vi" id="card-vi">
+            <span class="lang-label">Vietnamese</span>
+            <div class="text-container">
+                <span class="text-val" id="text-vi">-</span>
+                <span class="pron-val" id="pron-vi">-</span>
+                <span class="pron-ko-val" id="pron-vi-ko">-</span>
+            </div>
+        </div>
+    </main>
+
+    <!-- Carousel Section -->
+    <section class="carousel-section">
+        <button class="carousel-nav" id="prev-btn" aria-label="이전"><i class="fas fa-chevron-left"></i></button>
+        <div class="carousel-container" id="carousel-list">
+            <!-- JS dynamic items -->
+        </div>
+        <button class="carousel-nav" id="next-btn" aria-label="다음"><i class="fas fa-chevron-right"></i></button>
+    </section>
+
+    <!-- Search Section -->
+    <div class="search-container">
+        <input type="text" id="search-input" placeholder="한자 또는 한국어 단어 검색..." autocomplete="off">
+    </div>
+
+    <!-- Script V2 -->
+    <script type="module" src="src/main_v2.js"></script>
+</body>
+</html>
