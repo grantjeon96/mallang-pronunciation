@@ -239,9 +239,12 @@ async function speakSequence(word) {
 
     const koSpeech = word.level === 1 ? `${word.mean} ${word.ko}` : word.ko;
     
+    // [수정] 보통화 발음 정확도를 위해 병음 대신 '한자'를 분절해서 전달
+    const zhSpeech = word.hanja.split('').join(' ');
+
     const sequence = [
         { lang: 'ko', text: koSpeech, voice: 'ko-KR' },
-        { lang: 'zh', text: word.zh, voice: 'zh-CN' },
+        { lang: 'zh', text: zhSpeech, voice: 'zh-CN' },
         { lang: 'vi', text: word.vi, voice: 'vi-VN' }
     ];
 
