@@ -128,7 +128,7 @@ function initCategories() {
     dom.categoryNav.innerHTML = '';
     categories.forEach(cat => {
         const chip = document.createElement('div');
-        chip.className = \`cat-chip \${cat === state.activeCategory ? 'active' : ''}\`;
+        chip.className = `cat-chip ${cat === state.activeCategory ? 'active' : ''}`;
         chip.textContent = cat;
         chip.onclick = () => {
             state.activeCategory = cat;
